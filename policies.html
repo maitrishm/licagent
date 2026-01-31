@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIC Policies - Kishan Seth | Complete Insurance Solutions</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Top Bar -->
+    <div class="bg-blue-900 text-white py-2 text-sm hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span><i class="fas fa-phone mr-2"></i>+91 98765 43210</span>
+                <span><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-800 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-blue-900">Kishan Seth</div>
+                            <div class="text-xs text-gray-500">LIC Policy Advisor</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium">About</a>
+                    <a href="policies.html" class="text-blue-800 font-semibold border-b-2 border-blue-600 pb-1">Policies</a>
+                    <a href="calculator.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Premium Calculator</a>
+                    <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Gallery</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Contact</a>
+                    <a href="contact.html" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-6 py-3 rounded-full font-semibold hover:from-yellow-500 hover:to-yellow-600 transition shadow-lg">
+                        <i class="fas fa-phone-alt mr-2"></i>Get Quote
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-3 text-gray-700 border-b">Home</a>
+                <a href="about.html" class="block py-3 text-gray-700 border-b">About</a>
+                <a href="policies.html" class="block py-3 text-blue-600 font-semibold border-b">Policies</a>
+                <a href="calculator.html" class="block py-3 text-gray-700 border-b">Premium Calculator</a>
+                <a href="gallery.html" class="block py-3 text-gray-700 border-b">Gallery</a>
+                <a href="contact.html" class="block py-3 text-gray-700 border-b">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">LIC Policies</h1>
+            <p class="text-blue-200 text-lg">Explore India's most trusted insurance plans</p>
+            <div class="flex items-center justify-center gap-2 mt-6 text-blue-200">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Policies</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Categories -->
+    <section class="py-8 bg-white border-b sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-3">
+                <button class="policy-tab active px-6 py-3 rounded-full font-medium transition" data-category="all">All Plans</button>
+                <button class="policy-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-category="endowment">Endowment</button>
+                <button class="policy-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-category="term">Term Insurance</button>
+                <button class="policy-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-category="child">Child Plans</button>
+                <button class="policy-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-category="pension">Pension Plans</button>
+                <button class="policy-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-category="money-back">Money Back</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Policies -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="policies-grid">
+                
+                <!-- LIC Jeevan Anand -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="endowment">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Most Popular</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Anand</h3>
+                                <p class="text-blue-200">Endowment Plan - Table 915</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-umbrella text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">A participating non-linked plan offering protection during and after the policy term with bonus accumulation.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Life cover continues after maturity</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Reversionary Bonus + FAB</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Loan facility available</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Tax benefits under 80C & 10(10D)</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">18-50 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">15-35 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹1,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Tech Term -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="term">
+                    <div class="bg-gradient-to-r from-green-600 to-green-700 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Best Value</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Tech Term</h3>
+                                <p class="text-green-200">Pure Term Insurance - Table 954</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Online term plan with high coverage at affordable premiums. Special rates for women and non-smokers.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>High coverage, low premium</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Level or increasing cover option</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Special premium for women</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Option to increase cover</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">18-65 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">10-40 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹50,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Jeevan Labh -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="endowment">
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Recommended</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Labh</h3>
+                                <p class="text-purple-200">Limited Pay Endowment - Table 936</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-piggy-bank text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Pay premium for limited years and get coverage for longer. Ideal for disciplined savings with protection.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Limited premium paying term</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Guaranteed additions @ ₹73/1000 SA</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Loyalty addition on maturity</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Death benefit: SA + Accrued GA + FAB</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">8-59 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">16/21/25 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹2,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Jeevan Tarun -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="child">
+                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-white text-orange-600 text-xs px-3 py-1 rounded-full font-semibold">Child Plan</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Tarun</h3>
+                                <p class="text-yellow-100">Children's Money Back - Table 934</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-child text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Designed for children with survival benefits at different stages of life - education, higher studies, and settlement.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Survival benefits at ages 20, 21, 22, 23</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Final payment at age 25</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Flexible survival benefit options</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Premium waiver on parent's death</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Child's Age:</span>
+                                <span class="font-semibold">0-12 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Maturity Age:</span>
+                                <span class="font-semibold">25 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹75,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Jeevan Umang -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="endowment">
+                    <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Whole Life</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Umang</h3>
+                                <p class="text-indigo-200">Whole Life with Annual Income - Table 945</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-infinity text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Receive 8% of Sum Assured annually after premium paying term ends, with whole life coverage till 100 years.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>8% SA as annual survival benefit</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Life cover till age 100</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Guaranteed additions</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Family income + lump sum on death</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">90 days - 55 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">PPT Options:</span>
+                                <span class="font-semibold">15/20/25/30 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹2,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Jeevan Shanti -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="pension">
+                    <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Pension</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Shanti</h3>
+                                <p class="text-teal-200">Immediate Annuity - Table 958</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user-clock text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Single premium annuity plan providing regular pension income immediately after purchase. Perfect for retirees.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Immediate pension from day 1</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>9 annuity options available</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Joint life option for couples</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Increasing annuity option @ 3% p.a.</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">30-85 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Premium Type:</span>
+                                <span class="font-semibold">Single Premium</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Purchase Price:</span>
+                                <span class="font-semibold">₹1,50,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-teal-600 text-white py-3 rounded-lg font-semibold hover:bg-teal-700 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC New Bima Gold -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="money-back">
+                    <div class="bg-gradient-to-r from-amber-500 to-amber-600 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-white text-amber-600 text-xs px-3 py-1 rounded-full font-semibold">Money Back</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC New Bima Gold</h3>
+                                <p class="text-amber-100">Money Back Plan - Table 979</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-coins text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Periodic money back during the term with guaranteed additions. Great for regular cash flow needs.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>15% SA every 5 years</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Guaranteed additions @ ₹50/1000 SA</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Full SA payable on death</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Loan facility after 3 years</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">8-50 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">20 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹1,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-amber-500 text-white py-3 rounded-lg font-semibold hover:bg-amber-600 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Saral Jeevan Bima -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="term">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-yellow-400 text-gray-900 text-xs px-3 py-1 rounded-full font-semibold">Simple Term</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Saral Jeevan Bima</h3>
+                                <p class="text-red-200">Standard Term Plan - Table 960</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-heart text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">IRDAI mandated simple term plan with standard features across all insurers. Easy to understand pure protection.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Simple, standard terms</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Pure life cover</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>No survival benefit</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Affordable premium</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">18-65 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">5-40 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Sum Assured:</span>
+                                <span class="font-semibold">₹5L - ₹25L</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition">Get Quote</a>
+                    </div>
+                </div>
+
+                <!-- LIC Jeevan Lakshya -->
+                <div class="policy-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="child">
+                    <div class="bg-gradient-to-r from-pink-500 to-pink-600 text-white p-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-white text-pink-600 text-xs px-3 py-1 rounded-full font-semibold">Child Plan</span>
+                                <h3 class="text-2xl font-bold mt-3">LIC Jeevan Lakshya</h3>
+                                <p class="text-pink-200">Child Education Plan - Table 933</p>
+                            </div>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Ensures your child's education even if you're not around. Annual income benefit + lump sum on maturity.</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>10% SA annual income on death</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>110% SA lump sum on death</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Premium waiver benefit</span></div>
+                            <div class="flex items-center text-sm"><i class="fas fa-check-circle text-green-500 mr-3"></i><span>Guaranteed maturity benefit</span></div>
+                        </div>
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Entry Age:</span>
+                                <span class="font-semibold">18-50 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-500">Policy Term:</span>
+                                <span class="font-semibold">13-25 years</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">Min Sum Assured:</span>
+                                <span class="font-semibold">₹1,00,000</span>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="mt-6 block text-center bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition">Get Quote</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Can't Find the Right Policy?</h2>
+            <p class="text-blue-200 text-lg mb-8">Let me help you choose the perfect plan based on your needs and budget</p>
+            <a href="contact.html" class="inline-flex items-center bg-yellow-400 text-gray-900 px-8 py-4 rounded-full font-semibold hover:bg-yellow-300 transition">
+                <i class="fas fa-phone-alt mr-2"></i>Get Free Consultation
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-blue-900 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold">Kishan Seth</div>
+                            <div class="text-xs text-blue-300">LIC Policy Advisor</div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200">Your trusted LIC policy advisor with 5+ years of experience.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+                        <li><a href="about.html" class="hover:text-yellow-400">About</a></li>
+                        <li><a href="policies.html" class="hover:text-yellow-400">Policies</a></li>
+                        <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Policy Types</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><a href="#" class="hover:text-yellow-400">Term Insurance</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Endowment Plans</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Child Plans</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Pension Plans</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 pt-8 text-center text-blue-300">
+                <p>&copy; 2024 Kishan Seth - LIC Policy Advisor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition transform hover:scale-110 z-50">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Policy Category Filter
+        const tabs = document.querySelectorAll('.policy-tab');
+        const cards = document.querySelectorAll('.policy-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active', 'bg-blue-900', 'text-white'));
+                tabs.forEach(t => t.classList.add('bg-gray-100'));
+                tab.classList.add('active', 'bg-blue-900', 'text-white');
+                tab.classList.remove('bg-gray-100');
+
+                const category = tab.dataset.category;
+                cards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

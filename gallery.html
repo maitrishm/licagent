@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Kishan Seth | LIC Policy Advisor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Top Bar -->
+    <div class="bg-blue-900 text-white py-2 text-sm hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span><i class="fas fa-phone mr-2"></i>+91 98765 43210</span>
+                <span><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-800 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-blue-900">Kishan Seth</div>
+                            <div class="text-xs text-gray-500">LIC Policy Advisor</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium">About</a>
+                    <a href="policies.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Policies</a>
+                    <a href="calculator.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Premium Calculator</a>
+                    <a href="gallery.html" class="text-blue-800 font-semibold border-b-2 border-blue-600 pb-1">Gallery</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Contact</a>
+                    <a href="contact.html" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-6 py-3 rounded-full font-semibold hover:from-yellow-500 hover:to-yellow-600 transition shadow-lg">
+                        <i class="fas fa-phone-alt mr-2"></i>Get Quote
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-3 text-gray-700 border-b">Home</a>
+                <a href="about.html" class="block py-3 text-gray-700 border-b">About</a>
+                <a href="policies.html" class="block py-3 text-gray-700 border-b">Policies</a>
+                <a href="calculator.html" class="block py-3 text-gray-700 border-b">Premium Calculator</a>
+                <a href="gallery.html" class="block py-3 text-blue-600 font-semibold border-b">Gallery</a>
+                <a href="contact.html" class="block py-3 text-gray-700 border-b">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Gallery</h1>
+            <p class="text-blue-200 text-lg">Moments from my journey as an LIC advisor</p>
+            <div class="flex items-center justify-center gap-2 mt-6 text-blue-200">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Gallery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="py-8 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-3">
+                <button class="gallery-tab active bg-blue-900 text-white px-6 py-3 rounded-full font-medium transition" data-filter="all">All Photos</button>
+                <button class="gallery-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-filter="awards">Awards & Recognition</button>
+                <button class="gallery-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-filter="clients">With Clients</button>
+                <button class="gallery-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-filter="events">Events & Seminars</button>
+                <button class="gallery-tab bg-gray-100 px-6 py-3 rounded-full font-medium transition" data-filter="office">Office</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+                
+                <!-- Award 1 -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="awards">
+                    <div class="aspect-video bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-trophy text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Club Member Award</p>
+                            <p class="text-yellow-100">2023</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">LIC Club Member Recognition</h3>
+                        <p class="text-gray-600 text-sm">Received the prestigious Club Member award for outstanding performance in policy sales and customer satisfaction.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>December 2023
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Meeting -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="clients">
+                    <div class="aspect-video bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-handshake text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Client Consultation</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Policy Discussion with Client Family</h3>
+                        <p class="text-gray-600 text-sm">Helping the Sharma family choose the right insurance plan for their children's education.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>November 2023
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seminar -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="events">
+                    <div class="aspect-video bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-chalkboard-teacher text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Insurance Awareness</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Financial Literacy Seminar</h3>
+                        <p class="text-gray-600 text-sm">Conducted a seminar on importance of life insurance for young professionals in Delhi.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>October 2023
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Award 2 -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="awards">
+                    <div class="aspect-video bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-medal text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Best Agent Award</p>
+                            <p class="text-green-100">2022</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Branch Level Best Agent</h3>
+                        <p class="text-gray-600 text-sm">Recognized as the best performing agent at branch level for highest number of new policies.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>March 2022
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="office">
+                    <div class="aspect-video bg-gradient-to-br from-gray-600 to-gray-700 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-building text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">My Office</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Consultation Office - Connaught Place</h3>
+                        <p class="text-gray-600 text-sm">My office where I meet clients for detailed policy discussions and documentation.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>New Delhi
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Happy -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="clients">
+                    <div class="aspect-video bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-smile-beam text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Happy Client</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Claim Settlement Success</h3>
+                        <p class="text-gray-600 text-sm">Helped Kumar family get their claim settled within 15 days. Moments of satisfaction!</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>September 2023
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="events">
+                    <div class="aspect-video bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-user-graduate text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Training Program</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">LIC Agent Training Program</h3>
+                        <p class="text-gray-600 text-sm">Attended advanced training on new LIC products and digital tools for better client service.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>August 2023
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MDRT -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="awards">
+                    <div class="aspect-video bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-star text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">MDRT Qualifier</p>
+                            <p class="text-amber-100">2021</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Million Dollar Round Table</h3>
+                        <p class="text-gray-600 text-sm">Achieved MDRT qualification - a global recognition for top insurance professionals.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>2021
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corporate Client -->
+                <div class="gallery-item bg-white rounded-2xl shadow-lg overflow-hidden" data-category="clients">
+                    <div class="aspect-video bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center">
+                        <div class="text-center p-8">
+                            <i class="fas fa-users text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Corporate Client</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-blue-900 text-lg mb-2">Group Insurance Policy</h3>
+                        <p class="text-gray-600 text-sm">Successfully provided group insurance solution for a company with 50+ employees.</p>
+                        <div class="mt-4 flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>July 2023
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-br from-blue-900 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold text-yellow-400 mb-2">500+</div>
+                    <p class="text-blue-200">Happy Clients</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-yellow-400 mb-2">5+</div>
+                    <p class="text-blue-200">Years Experience</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-yellow-400 mb-2">10+</div>
+                    <p class="text-blue-200">Awards Won</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-yellow-400 mb-2">98%</div>
+                    <p class="text-blue-200">Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-yellow-400">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Want to Be Part of My Success Story?</h2>
+            <p class="text-blue-800 text-lg mb-8">Let me help you secure your family's future with the right insurance plan</p>
+            <a href="contact.html" class="inline-flex items-center bg-blue-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition">
+                <i class="fas fa-phone-alt mr-2"></i>Contact Me Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-blue-900 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold">Kishan Seth</div>
+                            <div class="text-xs text-blue-300">LIC Policy Advisor</div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200">Your trusted LIC policy advisor with 5+ years of experience.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+                        <li><a href="about.html" class="hover:text-yellow-400">About</a></li>
+                        <li><a href="policies.html" class="hover:text-yellow-400">Policies</a></li>
+                        <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Follow Me</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-blue-900 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-blue-900 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-blue-900 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 pt-8 text-center text-blue-300">
+                <p>&copy; 2024 Kishan Seth - LIC Policy Advisor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition transform hover:scale-110 z-50">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Gallery Filter
+        const tabs = document.querySelectorAll('.gallery-tab');
+        const items = document.querySelectorAll('.gallery-item');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active', 'bg-blue-900', 'text-white');
+                    t.classList.add('bg-gray-100');
+                });
+                tab.classList.add('active', 'bg-blue-900', 'text-white');
+                tab.classList.remove('bg-gray-100');
+
+                const filter = tab.dataset.filter;
+                items.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

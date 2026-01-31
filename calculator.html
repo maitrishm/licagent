@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Calculator - Kishan Seth | LIC Policy Advisor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Top Bar -->
+    <div class="bg-blue-900 text-white py-2 text-sm hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span><i class="fas fa-phone mr-2"></i>+91 98765 43210</span>
+                <span><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-yellow-300"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-800 to-blue-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-blue-900">Kishan Seth</div>
+                            <div class="text-xs text-gray-500">LIC Policy Advisor</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium">About</a>
+                    <a href="policies.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Policies</a>
+                    <a href="calculator.html" class="text-blue-800 font-semibold border-b-2 border-blue-600 pb-1">Premium Calculator</a>
+                    <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Gallery</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition font-medium">Contact</a>
+                    <a href="contact.html" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-6 py-3 rounded-full font-semibold hover:from-yellow-500 hover:to-yellow-600 transition shadow-lg">
+                        <i class="fas fa-phone-alt mr-2"></i>Get Quote
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="index.html" class="block py-3 text-gray-700 border-b">Home</a>
+                <a href="about.html" class="block py-3 text-gray-700 border-b">About</a>
+                <a href="policies.html" class="block py-3 text-gray-700 border-b">Policies</a>
+                <a href="calculator.html" class="block py-3 text-blue-600 font-semibold border-b">Premium Calculator</a>
+                <a href="gallery.html" class="block py-3 text-gray-700 border-b">Gallery</a>
+                <a href="contact.html" class="block py-3 text-gray-700 border-b">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 py-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Premium Calculator</h1>
+            <p class="text-blue-200 text-lg">Get an estimate of your LIC policy premium</p>
+            <div class="flex items-center justify-center gap-2 mt-6 text-blue-200">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Premium Calculator</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Calculator Form -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h2 class="text-2xl font-bold text-blue-900 mb-6">
+                        <i class="fas fa-calculator text-blue-600 mr-2"></i>Calculate Your Premium
+                    </h2>
+                    <form id="calculator-form">
+                        <div class="space-y-6">
+                            <!-- Policy Type -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Select Policy Type</label>
+                                <select id="policy-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Choose a policy</option>
+                                    <option value="term">Term Insurance (LIC Tech Term)</option>
+                                    <option value="endowment">Endowment Plan (LIC Jeevan Anand)</option>
+                                    <option value="moneyback">Money Back Plan (LIC New Bima Gold)</option>
+                                    <option value="child">Child Plan (LIC Jeevan Tarun)</option>
+                                    <option value="pension">Pension Plan (LIC Jeevan Shanti)</option>
+                                </select>
+                            </div>
+
+                            <!-- Age -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Your Age (Years)</label>
+                                <input type="number" id="age" min="18" max="65" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter your age" required>
+                            </div>
+
+                            <!-- Gender -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Gender</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-blue-50 flex-1">
+                                        <input type="radio" name="gender" value="male" class="mr-3" checked>
+                                        <i class="fas fa-male text-blue-600 mr-2"></i>Male
+                                    </label>
+                                    <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-blue-50 flex-1">
+                                        <input type="radio" name="gender" value="female" class="mr-3">
+                                        <i class="fas fa-female text-pink-500 mr-2"></i>Female
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Sum Assured -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Sum Assured (₹)</label>
+                                <select id="sum-assured" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Select Sum Assured</option>
+                                    <option value="500000">₹5,00,000</option>
+                                    <option value="1000000">₹10,00,000</option>
+                                    <option value="2500000">₹25,00,000</option>
+                                    <option value="5000000">₹50,00,000</option>
+                                    <option value="10000000">₹1,00,00,000</option>
+                                </select>
+                            </div>
+
+                            <!-- Policy Term -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Policy Term (Years)</label>
+                                <input type="range" id="policy-term" min="10" max="35" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>10 years</span>
+                                    <span id="term-value" class="font-semibold text-blue-600">20 years</span>
+                                    <span>35 years</span>
+                                </div>
+                            </div>
+
+                            <!-- Premium Mode -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Premium Payment Mode</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <label class="flex items-center justify-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50 text-sm">
+                                        <input type="radio" name="mode" value="yearly" class="mr-2" checked>Yearly
+                                    </label>
+                                    <label class="flex items-center justify-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50 text-sm">
+                                        <input type="radio" name="mode" value="halfyearly" class="mr-2">Half-Yearly
+                                    </label>
+                                    <label class="flex items-center justify-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50 text-sm">
+                                        <input type="radio" name="mode" value="quarterly" class="mr-2">Quarterly
+                                    </label>
+                                    <label class="flex items-center justify-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50 text-sm">
+                                        <input type="radio" name="mode" value="monthly" class="mr-2">Monthly
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Smoker Status -->
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Smoking Status</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-blue-50 flex-1">
+                                        <input type="radio" name="smoker" value="no" class="mr-3" checked>
+                                        <i class="fas fa-ban text-green-500 mr-2"></i>Non-Smoker
+                                    </label>
+                                    <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-blue-50 flex-1">
+                                        <input type="radio" name="smoker" value="yes" class="mr-3">
+                                        <i class="fas fa-smoking text-red-500 mr-2"></i>Smoker
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg">
+                                <i class="fas fa-calculator mr-2"></i>Calculate Premium
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div>
+                    <!-- Initial Info -->
+                    <div id="initial-info" class="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-8 mb-8">
+                        <div class="text-center">
+                            <i class="fas fa-info-circle text-6xl text-blue-200 mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-4">How This Works</h3>
+                            <p class="text-blue-100 mb-6">Fill in the form to get an estimated premium for your selected LIC policy. This is an indicative calculation - actual premium may vary.</p>
+                            <div class="grid grid-cols-2 gap-4 text-left">
+                                <div class="bg-white/10 p-4 rounded-lg">
+                                    <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                                    <span class="text-sm">Instant calculation</span>
+                                </div>
+                                <div class="bg-white/10 p-4 rounded-lg">
+                                    <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                                    <span class="text-sm">Multiple policies</span>
+                                </div>
+                                <div class="bg-white/10 p-4 rounded-lg">
+                                    <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                                    <span class="text-sm">All payment modes</span>
+                                </div>
+                                <div class="bg-white/10 p-4 rounded-lg">
+                                    <i class="fas fa-check-circle text-yellow-400 mr-2"></i>
+                                    <span class="text-sm">Free consultation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Card (Hidden Initially) -->
+                    <div id="results-card" class="hidden">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-2xl p-8 mb-8">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-check-circle text-6xl text-green-200 mb-4"></i>
+                                <h3 class="text-2xl font-bold">Your Estimated Premium</h3>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center mb-6">
+                                <p class="text-gray-500 text-sm mb-1">Premium Amount</p>
+                                <p id="premium-amount" class="text-4xl font-bold text-green-600">₹0</p>
+                                <p id="premium-mode-text" class="text-gray-500 text-sm">per year</p>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between bg-white/10 p-3 rounded-lg">
+                                    <span>Policy Type:</span>
+                                    <span id="result-policy" class="font-semibold">-</span>
+                                </div>
+                                <div class="flex justify-between bg-white/10 p-3 rounded-lg">
+                                    <span>Sum Assured:</span>
+                                    <span id="result-sa" class="font-semibold">-</span>
+                                </div>
+                                <div class="flex justify-between bg-white/10 p-3 rounded-lg">
+                                    <span>Policy Term:</span>
+                                    <span id="result-term" class="font-semibold">-</span>
+                                </div>
+                                <div class="flex justify-between bg-white/10 p-3 rounded-lg">
+                                    <span>Total Premium Payable:</span>
+                                    <span id="result-total" class="font-semibold">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl mb-8">
+                            <div class="flex">
+                                <i class="fas fa-exclamation-triangle text-yellow-500 text-xl mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold text-yellow-800">Disclaimer</h4>
+                                    <p class="text-yellow-700 text-sm">This is an estimated premium for illustration purposes only. Actual premium may vary based on medical examination, exact age, and other factors. Contact me for accurate quotes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h4 class="font-bold text-blue-900 mb-4">Want Exact Premium Details?</h4>
+                            <p class="text-gray-600 text-sm mb-4">Contact me for accurate premium calculation and personalized policy recommendations.</p>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <a href="tel:+919876543210" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold text-center hover:bg-blue-700 transition">
+                                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                                </a>
+                                <a href="https://wa.me/919876543210" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold text-center hover:bg-green-600 transition">
+                                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Why Calculate Premium Online?</h2>
+                <p class="text-gray-600">Get instant estimates and plan your insurance budget effectively</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-blue-900 mb-2">Instant Results</h3>
+                    <p class="text-gray-600 text-sm">Get premium estimates in seconds</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-blue-900 mb-2">100% Private</h3>
+                    <p class="text-gray-600 text-sm">Your data is not stored anywhere</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-sliders-h text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-bold text-blue-900 mb-2">Compare Options</h3>
+                    <p class="text-gray-600 text-sm">Try different scenarios easily</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-rupee-sign text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-blue-900 mb-2">Plan Budget</h3>
+                    <p class="text-gray-600 text-sm">Know your costs upfront</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-blue-900 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold">Kishan Seth</div>
+                            <div class="text-xs text-blue-300">LIC Policy Advisor</div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200">Your trusted LIC policy advisor with 5+ years of experience.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+                        <li><a href="about.html" class="hover:text-yellow-400">About</a></li>
+                        <li><a href="policies.html" class="hover:text-yellow-400">Policies</a></li>
+                        <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Tools</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><a href="calculator.html" class="hover:text-yellow-400">Premium Calculator</a></li>
+                        <li><a href="policies.html" class="hover:text-yellow-400">Policy Comparison</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-blue-200">
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-envelope mr-2"></i>kishan.seth@email.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 pt-8 text-center text-blue-300">
+                <p>&copy; 2024 Kishan Seth - LIC Policy Advisor</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition transform hover:scale-110 z-50">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Term slider value display
+        const termSlider = document.getElementById('policy-term');
+        const termValue = document.getElementById('term-value');
+        termSlider.addEventListener('input', () => {
+            termValue.textContent = termSlider.value + ' years';
+        });
+
+        // Calculator Form
+        document.getElementById('calculator-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const policyType = document.getElementById('policy-type').value;
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const sumAssured = parseInt(document.getElementById('sum-assured').value);
+            const term = parseInt(document.getElementById('policy-term').value);
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            const smoker = document.querySelector('input[name="smoker"]:checked').value;
+
+            // Base rates per 1000 SA (illustrative)
+            const rates = {
+                term: 0.8,
+                endowment: 45,
+                moneyback: 50,
+                child: 55,
+                pension: 60
+            };
+
+            let basePremium = (sumAssured / 1000) * rates[policyType];
+            
+            // Age factor
+            basePremium *= (1 + (age - 25) * 0.02);
+            
+            // Gender discount for term
+            if (policyType === 'term' && gender === 'female') {
+                basePremium *= 0.9;
+            }
+            
+            // Smoker loading
+            if (smoker === 'yes') {
+                basePremium *= 1.3;
+            }
+            
+            // Term adjustment
+            basePremium *= (1 + (term - 20) * 0.01);
+
+            // Mode adjustment
+            const modeMultipliers = {
+                yearly: 1,
+                halfyearly: 0.52,
+                quarterly: 0.27,
+                monthly: 0.09
+            };
+            
+            const modePremium = basePremium * modeMultipliers[mode];
+            
+            // Mode text
+            const modeTexts = {
+                yearly: 'per year',
+                halfyearly: 'every 6 months',
+                quarterly: 'every 3 months',
+                monthly: 'per month'
+            };
+
+            // Policy names
+            const policyNames = {
+                term: 'LIC Tech Term',
+                endowment: 'LIC Jeevan Anand',
+                moneyback: 'LIC New Bima Gold',
+                child: 'LIC Jeevan Tarun',
+                pension: 'LIC Jeevan Shanti'
+            };
+
+            // Calculate total
+            const yearsMultiplier = mode === 'yearly' ? term : mode === 'halfyearly' ? term * 2 : mode === 'quarterly' ? term * 4 : term * 12;
+            const totalPremium = modePremium * yearsMultiplier;
+
+            // Display results
+            document.getElementById('premium-amount').textContent = '₹' + Math.round(modePremium).toLocaleString('en-IN');
+            document.getElementById('premium-mode-text').textContent = modeTexts[mode];
+            document.getElementById('result-policy').textContent = policyNames[policyType];
+            document.getElementById('result-sa').textContent = '₹' + sumAssured.toLocaleString('en-IN');
+            document.getElementById('result-term').textContent = term + ' years';
+            document.getElementById('result-total').textContent = '₹' + Math.round(totalPremium).toLocaleString('en-IN');
+
+            // Show results, hide initial info
+            document.getElementById('initial-info').classList.add('hidden');
+            document.getElementById('results-card').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
